@@ -207,3 +207,4 @@ Open a copy of the Blender source in Blender 4.x, relink textures, inspect topol
 
 ## 2026-12-21 (story)
 - Added GAME_DESIGN.md section 12A: Proposed story spine for the slice (the ambush was not an accident; a German officer outside the squad sold the route). Owner-chosen direction, not yet approved canon.
+- Added the placeholder farmstead (west of the road) with `RouteSatchel`: teaches `route_schedule`, unlocks a new medic line; debug-menu "Farm" teleport; smoke test covers the chain.

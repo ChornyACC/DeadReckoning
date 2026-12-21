@@ -50,7 +50,22 @@ func _build_ground_and_props() -> void:
 		var tree_pos := Vector3(side * (10.0 + float((i * 7) % 18)), 2.0, -55.0 + float(i) * 4.6)
 		_add_box("Tree%d" % i, tree_pos, Vector3(0.6, 4.0, 0.6), Color(0.25, 0.17, 0.1))
 
+func _build_farmstead() -> void:
+	var wall := Color(0.55, 0.45, 0.32)
+	_add_box("FarmBack", Vector3(-36.0, 1.5, -46.0), Vector3(8, 3, 0.3), wall)
+	_add_box("FarmLeft", Vector3(-40.0, 1.5, -42.0), Vector3(0.3, 3, 8), wall)
+	_add_box("FarmRight", Vector3(-32.0, 1.5, -42.0), Vector3(0.3, 3, 8), wall)
+	_add_box("FarmFrontL", Vector3(-38.5, 1.5, -38.0), Vector3(3, 3, 0.3), wall)
+	_add_box("FarmFrontR", Vector3(-33.5, 1.5, -38.0), Vector3(3, 3, 0.3), wall)
+	_add_box("FarmRoof", Vector3(-36.0, 3.1, -42.0), Vector3(8.6, 0.2, 8.6), Color(0.35, 0.22, 0.15))
+	var satchel := RouteSatchel.new()
+	satchel.name = "RouteSatchel"
+	satchel.position = Vector3(-36.0, 0.2, -44.5)
+	_add_body_shape(satchel, _box_mesh(Vector3(0.5, 0.3, 0.3), Color(0.4, 0.28, 0.15)), BoxShape3D.new(), Vector3.ZERO, Vector3(0.6, 0.4, 0.4))
+	add_child(satchel)
+
 func _build_actors() -> void:
+	_build_farmstead()
 	var medic := MedicNpc.new()
 	medic.name = "Medic"
 	medic.position = Vector3(8.0, 0.0, -8.0)

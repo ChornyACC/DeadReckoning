@@ -48,6 +48,13 @@ func _run() -> void:
 	player.global_position = Vector3(14.0, 0.5, patrol.global_position.z)
 	patrol._process(0.016)
 	_check("seeing patrol from afar teaches route", MetaProfile.knows("road_patrol_0630") and not LoopManager.is_resetting())
+	var satchel := scene.get_node("RouteSatchel") as RouteSatchel
+	_check("satchel starts unknown", not MetaProfile.knows("route_schedule"))
+	satchel.interact(null)
+	_check("satchel teaches the route schedule", MetaProfile.knows("route_schedule"))
+	var medic := scene.get_node("Medic") as MedicNpc
+	medic.interact(null)
+	_check("medic reacts to the schedule", GameState.has_flag("lena_heard_schedule"))
 	player.global_position = Vector3(1.0, 0.5, patrol.global_position.z)
 	patrol._process(0.016)
 	await get_tree().create_timer(1.5).timeout

@@ -29,6 +29,7 @@ Engine: Godot 4.7 (`project.godot` feature `4.7`). Run `scenes/main.tscn` (F5).
 2. Persistent knowledge in `user://meta_profile.json` (versioned JSON, `schema_version` 1).
 3. A patrol walks the road at about 06:30, the same every loop. Being seen close up kills the player (loop resets); seeing it from afar teaches `road_patrol_0630`.
 4. With that knowledge the medic's dialogue changes (she does not remember loops; only the player's knowledge differs).
+5. Farmstead west of the road (cross the road to reach it). Searching the courier's satchel teaches `route_schedule` (evidence that the ambush was planned) and changes the medic's dialogue. Story spine: `GAME_DESIGN.md` 12A (Proposed).
 
 All content is PLACEHOLDER, not story canon. "Lena Hoffmann" is only the Proposed working name from `CHARACTER_BIBLE.md`.
 

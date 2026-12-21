@@ -6,6 +6,7 @@ const TELEPORTS := {
 	"Start": Vector3(14.0, 0.5, -12.0),
 	"Medic": Vector3(8.0, 0.5, -5.0),
 	"Road": Vector3(0.0, 0.5, -12.0),
+	"Farm": Vector3(-36.0, 0.5, -36.0),
 }
 const HOURS := [5.0, 6.0, 6.4, 6.5, 12.0, 23.9]
 const SPEEDS := [1.0, 5.0, 20.0]

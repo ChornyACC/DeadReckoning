@@ -12,6 +12,10 @@ const ENTRIES := {
 		"title": "Patrol on the road",
 		"text": "At about 06:30 a three-man patrol walks the road. Anyone near it is spotted.",
 	},
+	"route_schedule": {
+		"title": "The route schedule",
+		"text": "A dead courier at the farmstead carried our convoy's route and hour. The ambush was planned.",
+	},
 }
 
 static func has_entry(id: String) -> bool:
