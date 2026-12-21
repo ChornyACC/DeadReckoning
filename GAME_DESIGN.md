@@ -336,6 +336,27 @@ The vertical slice is not complete merely because the player can
 respawn. It is complete when knowledge survives a reset and unlocks a
 genuinely different choice.
 
+### 12A. Proposed story spine for the slice (not approved canon)
+
+Status: **Proposed** by the owner on 2026-12-21 (spine B, traitor option 1). All names,
+places and lines are placeholders until approved.
+
+-   **Premise:** the ambush was not an accident. The attackers waited at the right
+    bend, so someone gave away the convoy route.
+-   **Culprit (slice answer):** a German officer who is not part of the squad. No
+    squad member is compromised in the slice.
+-   **Loop hint:** the player gets one small, unexplained hint about why only he
+    remembers the day (for example a stopped watch or a radio tone at the same
+    moment each loop). The slice does not explain the loop.
+-   **Structure:** ambush site (06:30 road patrol) -> forest -> farmstead (a dead
+    courier's satchel with a route schedule marking the convoy) -> checkpoint (a Soviet
+    soldier whose brother serves at a northern communications post) -> secret forest
+    passage -> facility, where the officer's involvement is proven.
+-   **Knowledge chain to demonstrate:** patrol timing -> safe window off the road;
+    satchel -> Lena's dialogue about a planned ambush; the checkpoint soldier's
+    brother -> a different checkpoint conversation; passage location and facility
+    password -> a second route past the checkpoint.
+
 ## 13. Production phases
 
 1.  **Audit and architecture:** inspect existing project, separate

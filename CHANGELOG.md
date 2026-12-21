@@ -204,3 +204,6 @@ Open a copy of the Blender source in Blender 4.x, relink textures, inspect topol
 - Fixed `medic_animation_viewer.gd` (`look_at` before `add_child`); gitignored extracted medic textures.
 - Smoke test passes on Godot 4.8.
 - Added F1 debug menu (set time, time speed, teleport, learn all knowledge, god mode, reset, wipe); medic helmet scaled to 80% at load time (`CharacterVisual.HELMET_SCALE`); patrol slowed to 1.5 m/s.
+
+## 2026-12-21 (story)
+- Added GAME_DESIGN.md section 12A: Proposed story spine for the slice (the ambush was not an accident; a German officer outside the squad sold the route). Owner-chosen direction, not yet approved canon.
