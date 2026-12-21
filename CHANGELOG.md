@@ -188,3 +188,19 @@ Open a copy of the Blender source in Blender 4.x, relink textures, inspect topol
 - Updated `PROJECT_STATUS.md`, `AGENT_HANDOFF.md`, `README_FIRST.md`, `CHARACTER_BIBLE.md` and `ASSET_BIBLE.md`.
 - Verification boundary: GLB structure/animation data inspected and files integrated; Godot editor import, preview execution, rendered appearance and playback were not run because Godot is unavailable in this environment.
 - Candidate remains unapproved; source author/licence and redistribution rights remain unverified.
+
+## 2026-12-21 — Prototype removed and rebuilt; Reyes removed
+
+- Removed the entire legacy prototype (it was based on a different game): all old scripts and scenes, the five legacy character resources including `reyes`, and the old `dev/` scripts, logs and previews.
+- Removed `CharacterData.visual_asset_id` and the Reyes-to-medic routing. The medic GLB and review scene were kept; the GLB has no character ID.
+- Built a new minimal vertical slice: `Events`, `MetaProfile` (persistent knowledge), `TimeManager`, `GameState`, `LoopManager`, `KnowledgeCatalog`, a first-person player, a test area with one NPC routine, a knowledge-locked door, a journal HUD and a headless smoke test.
+- Rewrote `README.md`, `PROJECT_STATUS.md`, `TECHNICAL_ARCHITECTURE.md` and `AGENT_HANDOFF.md`; updated `README_FIRST.md`, `CHARACTER_BIBLE.md`, `ASSET_BIBLE.md` and the medic docs.
+- Verification boundary: no Godot was available; nothing has been imported or run.
+- Open: `GAME_DESIGN.md` is truncated on disk.
+
+## 2026-12-21 (later)
+- Replaced the Anya/shed test content with a placeholder ambush opening: road, wrecked truck, forest edge, `MedicNpc` (medic GLB, working name "Lena Hoffmann", Proposed), and a clock-driven `RoadPatrol` that ends the loop if the player is spotted.
+- Added `CharacterVisual` (GLB fit/animation helper), generic code keypad in the HUD, F9 full profile wipe, death resets via `LoopManager.request_reset("death")`.
+- Fixed `medic_animation_viewer.gd` (`look_at` before `add_child`); gitignored extracted medic textures.
+- Smoke test passes on Godot 4.8.
+- Added F1 debug menu (set time, time speed, teleport, learn all knowledge, god mode, reset, wipe); medic helmet scaled to 80% at load time (`CharacterVisual.HELMET_SCALE`); patrol slowed to 1.5 m/s.

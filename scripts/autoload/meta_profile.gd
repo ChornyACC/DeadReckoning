@@ -1,141 +1,63 @@
 extends Node
-## ============================================================================
-## META PROFILE — the "you" that survives the loop (autoload).
-## ----------------------------------------------------------------------------
-## DESIGN INTENT
-## The time-loop contract is: the WORLD forgets, the PLAYER remembers.
-## Everything in this autoload persists across loops (and across game restarts,
-## saved to user://meta_profile.json). Three categories live here:
-##
-##   1. Meta-skills  — looting, quiet movement, first aid, marksmanship.
-##                     They make a learning player measurably better but are
-##                     NEVER required: every skill effect is a bonus on top of
-##                     a baseline that already allows a perfect first run.
-##   2. Meta flags   — pieces of intel/knowledge ("knows_farm_patrol").
-##                     Used later to unlock shortcuts and dialogue options.
-##   3. (future)     — unlocked scenes, endings seen, statistics.
-##
-## If you ever need "player-learned but world-visible" knowledge (e.g. the PC
-## convinces someone they've met before), gate it behind a meta flag but keep
-## the dialogue written so it also makes sense on a first loop.
-## ============================================================================
+## Persistent player knowledge. Survives loop resets and is saved as versioned JSON.
 
-const SAVE_PATH := "user://meta_profile.json"
-const XP_PER_LEVEL := 100.0
-const MAX_SKILL_LEVEL := 5
+const SCHEMA_VERSION := 1
 
-## Skill registry. Keep this declarative so UI/expansion can enumerate it.
-const SKILLS := {
-	"looting": "Scavenging — search containers faster",
-	"quiet_movement": "Quiet movement — harder to spot/hear",
-	"first_aid": "First aid — faster, better bandaging",
-	"marksmanship": "Marksmanship — bonus rifle damage",
-}
-
-var skill_xp: Dictionary = {}      # skill_id -> float
-var meta_flags: Dictionary = {}    # knowledge that survives loops
+var save_path: String = "user://meta_profile.json"
+var loop_index: int = 1
+var _knowledge: Dictionary = {}
 
 func _ready() -> void:
-	_load_profile()
+	load_profile()
 
+func knows(id: String) -> bool:
+	return _knowledge.has(id)
 
-## ---------------------------------------------------------------------------
-## Skills
-## ---------------------------------------------------------------------------
+func known_ids() -> Array:
+	return _knowledge.keys()
 
-## Adds XP. Levels are automatic: 100 XP per level, capped at MAX_SKILL_LEVEL.
-func add_skill_xp(skill_id: String, amount: float) -> void:
-	if not SKILLS.has(skill_id):
-		push_warning("MetaProfile: unknown skill '%s'" % skill_id)
-		return
-	var before := skill_level(skill_id)
-	skill_xp[skill_id] = float(skill_xp.get(skill_id, 0.0)) + amount
-	if skill_level(skill_id) > before:
-		Events.toast.emit("You're getting better at this — %s now %d/5." % [
-			SKILLS[skill_id], skill_level(skill_id)])
+## Returns true only when the knowledge is new.
+func learn(id: String) -> bool:
+	if not KnowledgeCatalog.has_entry(id):
+		push_error("Unknown knowledge id: %s" % id)
+		return false
+	if _knowledge.has(id):
+		return false
+	_knowledge[id] = true
+	save()
+	Events.knowledge_learned.emit(id)
+	return true
 
+func reset_data() -> void:
+	_knowledge.clear()
+	loop_index = 1
 
-func skill_level(skill_id: String) -> int:
-	var lvl := 1 + int(float(skill_xp.get(skill_id, 0.0)) / XP_PER_LEVEL)
-	return clampi(lvl, 1, MAX_SKILL_LEVEL)
-
-
-func skill_progress(skill_id: String) -> float:
-	## 0..1 progress toward the next level (for a future skills panel).
-	return fmod(float(skill_xp.get(skill_id, 0.0)), XP_PER_LEVEL) / XP_PER_LEVEL
-
-
-## ---------------------------------------------------------------------------
-## Skill effects — the ONLY place balance multipliers live.
-## Baselines are designed so a fresh profile (all level 1) can finish Day 1.
-## ---------------------------------------------------------------------------
-
-func loot_time_multiplier() -> float:
-	## Search time multiplier: 1.0 -> 0.52 across the levels.
-	return 1.0 - 0.12 * float(skill_level("looting") - 1)
-
-
-func detection_multiplier() -> float:
-	## Multiplies enemy vision range against the player: 1.0 -> ~0.60.
-	return pow(0.88, float(skill_level("quiet_movement") - 1))
-
-
-func first_aid_bonus() -> float:
-	## Fractional speed-up of bandage channels: 0.0 -> 1.0 (2x faster).
-	return 0.25 * float(skill_level("first_aid") - 1)
-
-
-func damage_bonus() -> float:
-	## Flat bonus rifle damage: 0 -> +12 (3 dmg per level).
-	return 3.0 * float(skill_level("marksmanship") - 1)
-
-
-## ---------------------------------------------------------------------------
-## Meta flags (persistent knowledge)
-## ---------------------------------------------------------------------------
-
-func set_meta_flag(flag: String, value: bool = true) -> void:
-	meta_flags[flag] = value
-	save_profile()  # small file; cheap and keeps saves always-current
-
-
-func has_meta_flag(flag: String) -> bool:
-	return meta_flags.get(flag, false)
-
-
-## ---------------------------------------------------------------------------
-## Persistence
-## ---------------------------------------------------------------------------
-
-func save_profile() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:
-		push_warning("MetaProfile: could not write save file.")
-		return
-	f.store_string(JSON.stringify({
-		"skill_xp": skill_xp,
-		"meta_flags": meta_flags,
-	}, "\t"))
-	f.close()
-
-
-func _load_profile() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if f == null:
-		return
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
-	f.close()
-	if typeof(parsed) != TYPE_DICTIONARY:
-		return
-	skill_xp = parsed.get("skill_xp", {})
-	meta_flags = parsed.get("meta_flags", {})
-
-
-## Debug/testing helper: forget everything (e.g. bound to a debug key later).
+## Dev tool: erase all persistent knowledge. loop_index is 0 so the following reset lands on loop 1.
 func wipe() -> void:
-	skill_xp.clear()
-	meta_flags.clear()
-	save_profile()
-	Events.toast.emit("Meta profile wiped.")
+	reset_data()
+	loop_index = 0
+	save()
+
+func save() -> void:
+	var file := FileAccess.open(save_path, FileAccess.WRITE)
+	if file == null:
+		push_error("Cannot write profile: %s" % save_path)
+		return
+	file.store_string(JSON.stringify({
+		"schema_version": SCHEMA_VERSION,
+		"loop_index": loop_index,
+		"knowledge": _knowledge.keys(),
+	}, "\t"))
+
+func load_profile() -> void:
+	if not FileAccess.file_exists(save_path):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
+	if not (parsed is Dictionary) or int(parsed.get("schema_version", 0)) != SCHEMA_VERSION:
+		push_warning("Profile at %s is unreadable or from another schema; starting fresh." % save_path)
+		return
+	loop_index = int(parsed.get("loop_index", 1))
+	_knowledge.clear()
+	for id: Variant in parsed.get("knowledge", []):
+		if KnowledgeCatalog.has_entry(String(id)):
+			_knowledge[String(id)] = true

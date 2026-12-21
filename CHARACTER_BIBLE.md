@@ -90,7 +90,7 @@ The former unrigged blockout has been superseded and removed from the active pro
 
 The candidate is not approved canon. The medic's identity/name and final uniform specification remain open. The source asset's author and licence are unverified; do not ship or redistribute the model until those terms are confirmed. The model's GLB structure and animation data have been inspected, but a fresh visual test in the Godot editor remains outstanding.
 
-A standalone animation review scene is available at `scenes/dev/medic_animation_viewer.tscn`. Open it in Godot and press F6 to inspect the imported model and select its clips. The existing narrative/relationship key `reyes` is retained for compatibility; `resources/characters/reyes.tres` now points its visual to `char_german_medic` through `visual_asset_id`.
+A standalone animation review scene is available at `scenes/dev/medic_animation_viewer.tscn`. Open it in Godot and press F6 to inspect the imported model and select its clips. The model is not wired into gameplay and has no character ID yet.
 
 ## 5. Wider character cast
 
@@ -275,19 +275,9 @@ Do not mass-produce characters before the visual direction is approved.
 - Spawn scene:
 - Test cases:
 
-## 13. Legacy character names
+## 13. Removed legacy characters
 
-The following names appear in older prototype documentation:
-
-- Elias.
-- Harlan.
-- Reyes.
-- Vance.
-- Marta.
-
-These are legacy prototype references, not approved final characters.
-
-They may be redesigned, renamed, repurposed or discarded. Do not assume their old biographies, appearance concepts or relationship configurations are canon.
+An earlier prototype (a different game) used placeholder characters, including a medic named "Reyes". On 2026-12-21 that prototype and all its characters, including Reyes, were removed from the project. None of them is canon, and the medic's identity and name are open.
 
 ## 14. Canon status definitions
 

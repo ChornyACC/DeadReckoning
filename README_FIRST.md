@@ -37,7 +37,7 @@ If documents conflict, do not silently choose one or rewrite a major decision. R
 2. Never silently change established game or character canon.
 3. Never claim a feature is implemented unless it exists in the project.
 4. Distinguish working functionality from prototypes, placeholders and untested code.
-5. Preserve useful legacy code until it has been inspected.
+5. Do not reintroduce code from the removed legacy prototype; it was based on a different game.
 6. Do not treat old prototype characters or discarded asset attempts as approved content.
 7. Update the relevant documentation whenever an important decision or implementation milestone changes.
 8. Keep `PROJECT_STATUS.md` current so another development agent can continue without relying on previous conversations.
@@ -60,7 +60,8 @@ The detailed design and character documents take precedence over this short summ
 
 - The textured/skinned medic candidate is integrated at `assets/characters/char_german_medic.glb`; it includes 12 animation clips and embedded textures.
 - Open `scenes/dev/medic_animation_viewer.tscn` in Godot 4.7.2 and press F6 to inspect and audition animations.
-- The project preserves the existing relationship ID `reyes` but routes its visual to `char_german_medic` using `CharacterData.visual_asset_id`.
+- The old prototype (a different game) and the `reyes` character were removed on 2026-12-21; the project was rebuilt as a small knowledge-first vertical slice (see `PROJECT_STATUS.md`).
+- The medic GLB is not wired into gameplay; it is only used by the review scene.
 - The obsolete unrigged medic blockout and generator have been removed.
 - Godot editor/runtime verification remains pending; this work environment could inspect the GLB and update project files but could not launch Godot.
 - The candidate is not approved canon. The source model's author/licence and redistribution rights remain unverified.

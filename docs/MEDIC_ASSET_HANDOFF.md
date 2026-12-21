@@ -78,7 +78,7 @@ Loop clips are exported with a `_loop` suffix; Godot 4.7.2 strips it and sets lo
 - Boots are simple (no laces/detailed sole). Tunic/trousers follow the body closely (bust/hip visible), no real folds. Braid is a rigid rope-style mesh without physics. Medical-interaction clips assume a patient position that doesn't exist yet. Animation is clean but not hand-polished.
 
 ## Integration notes
-- `SquadMember` loads `res://assets/characters/<CharacterData.id>.glb`. The legacy medic resource is `reyes` (display "Medic Reyes", legacy/not canon). The proposed `Lena Hoffmann` is not approved. **A stable ID decision is needed** before wiring (see open questions). Nothing in the game currently plays animations; `AnimationPlayer` is inside the GLB scene.
+- The legacy prototype (including its `SquadMember` loader and the `reyes` character) was removed on 2026-12-21. Nothing in the game currently loads this GLB except the review scene. The medic's identity and ID are open; the proposed `Lena Hoffmann` is not approved. `AnimationPlayer` is inside the GLB scene.
 
 ## Rebuild
 Scripts expect: Blender 5.0.1 (`bpy` wheel, Python 3.11), Pillow, SciPy, NumPy; paths are hard-coded to the original work folder (edit `/home/claude/...`). Order: `01_build_working` → `02_clothes` → `03_boots` → `04_equipment` → `04b_collar` → `04c_details` → `05_textures` → `06_materials` → `07_animations` → `08_export` → `patch_glb.py`.

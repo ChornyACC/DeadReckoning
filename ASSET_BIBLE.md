@@ -146,7 +146,7 @@ Do not treat a generated image as a finished 3D character.
 - Working source: owner-supplied `char_german_medic_working.blend`; preserve it separately from the project export.
 - Source base: owner-supplied Business Girl character. Original face/body and source rig were retained; the derivative includes a new field uniform, boots, helmet, satchel, braid and material work.
 - Export budget reported in the asset handoff: approximately 86,426 triangles, 23 meshes, 134 exported joints, 28 materials and 48.5 MB. Actual uploaded GLB is approximately 46 MB on disk; report file size from the actual delivered copy when needed.
-- Textures are embedded in the GLB. The imported GLB is used by the existing `SquadMember` visual loader through `CharacterData.visual_asset_id`.
+- Textures are embedded in the GLB. The GLB is currently used only by the review scene; it is not wired into gameplay.
 - Animation review scene: `scenes/dev/medic_animation_viewer.tscn` (open in editor and press F6).
 - Status: candidate, not approved. Source author/licence, historical accuracy, in-engine appearance, performance and LODs remain unverified. Do not ship or redistribute until source terms are confirmed.
 - The earlier unrigged blockout and its generator have been removed from the active project because this candidate supersedes them.

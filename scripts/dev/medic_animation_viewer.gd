@@ -57,10 +57,10 @@ func _build_stage() -> void:
 
 	var camera := Camera3D.new()
 	camera.position = Vector3(0.0, 1.25, 4.1)
-	camera.look_at(Vector3(0.0, 0.88, 0.0), Vector3.UP)
 	camera.current = true
 	camera.fov = 38.0
 	add_child(camera)
+	camera.look_at(Vector3(0.0, 0.88, 0.0), Vector3.UP)
 
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()

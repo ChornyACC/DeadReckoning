@@ -8,7 +8,7 @@
 
 ## Runtime integration
 
-The existing `SquadMember` visual loader resolves `CharacterData.visual_asset_id` when set, otherwise it falls back to `CharacterData.id`. The legacy relationship/narrative ID `reyes` is intentionally retained to avoid breaking relationship state, dialogue and squad references; `resources/characters/reyes.tres` points its visual asset ID to `char_german_medic`.
+The legacy prototype code (including the `SquadMember` loader and the `reyes` character) was removed on 2026-12-21. The GLB is currently only used by `scenes/dev/medic_animation_viewer.tscn`; no gameplay code references it.
 
 The existing squad loader applies the project's current 1.72 m visual-height normalization and a 180-degree yaw offset. The standalone review scene applies the same normalization/orientation for consistency.
 
