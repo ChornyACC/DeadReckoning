@@ -1,0 +1,54 @@
+# Project Continuity README – WWII Time-Loop FPS (Godot 4.7)
+
+## Project Summary
+Adult-oriented WWII first-person shooter with a strong time-loop mechanic.
+The player is a soldier whose squad is cut off behind enemy lines for a fixed number of days.
+Death, manual reset, or end-of-timer instantly loops the player back to the start of the current period while preserving meta-skills and certain progress flags.
+The game is fully completable on the first attempt if the player already knows the optimal path. Loops are a tool, not a requirement.
+
+Core fantasy: The loop is the most important system. Combat creates pressure. Relationships and earned intimate scenes grow from shared danger and player choices.
+
+## Key Design Decisions (Current)
+- Setting: Squad cut off behind enemy lines.
+- Perspective: Pure first-person camera (no visible body/arms yet).
+- Loop behavior: Instant loop on death. Manual reset always available. Timer forces loop (currently lenient).
+- Meta-skills persist and ease gameplay for learning players, but are not required.
+- No forced “I remember this from previous loops” dialogue gimmick.
+- Many possible intimacy partners across the game (squad, civilians in settlements, captured enemies, etc.).
+- CNC paths exist but are explicitly worse outcomes. Consensual / mutually vulnerable paths are the higher-quality endings.
+- Sex scenes are currently placeholders only (systems + gates implemented, explicit content left as TODO).
+- Target: Full Day 1 playable prototype first, then expand to a full week.
+
+## Day 1 Goals
+- Reunite the squad under pressure
+- Secure basic supplies
+- Establish a temporary safe camp
+- First civilian contact (farm/homestead)
+- First possible prisoner
+- First quiet moments where intimacy can trigger if conditions are met
+- Teach the loop and core systems
+
+## Current Scope for Code Generation
+- Full Day 1 playable prototype in Godot 4.7
+- Well-commented architecture that can scale to a full week
+- Use free/open assets where possible
+- Pure camera FPS controller
+- Instant loop + manual reset + lenient timer
+- Relationship / intimacy framework with placeholders for sex scenes
+- Squad size: Player + 4 squad members
+
+## Asset Preference
+Prefer free/open Godot-compatible asset packs (Kenney, Quaternius, etc.) for environment, props, and characters. Greybox + modular kits are acceptable until better meshes are added.
+
+## Technical Preferences
+- Godot 4.7
+- GDScript
+- Clean, well-commented, expandable architecture
+- Systems: LoopManager, Time/Day system, Character data, Knowledge/Meta-skill system, Relationship/Intimacy flags, basic AI/patrols
+
+## Next Steps After Day 1 Prototype
+- Expand to Days 2–7
+- More settlements and potential partners
+- Deeper personal arcs
+- Stronger enemy reactions to player actions across the week
+- Full intimacy content (later)

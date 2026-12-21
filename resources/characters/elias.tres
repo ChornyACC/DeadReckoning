@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "elias"
+display_name = "Pvt. Nadia Ellis"
+role = "Rifleman"
+personality_hint = "Young, jumpy, talks too much when scared. Opens up fast around a fire. The one most likely to say yes too early — make her wait."
+base_color = Color(0.35, 0.5, 0.62, 1)
+is_squad = true
+baseline_trust = 35.0
+baseline_fear = 18.0
+baseline_attraction = 8.0
+trust_for_intimacy = 55.0
+required_flags = PackedStringArray("shared_fire")

@@ -1,0 +1,28 @@
+
+Error in PyDriver: expression failed: 1.0-(+evalMorphs2(self, 0, "Rot"))
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=0)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined
+
+Error in PyDriver: expression failed: 0.0+evalMorphs2(self, 1, "Rot")
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=1)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined
+
+Error in PyDriver: expression failed: 1.0-(+evalMorphs2(self, 0, "Rot"))
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=0)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined
+
+Error in PyDriver: expression failed: 0.0+evalMorphs2(self, 1, "Rot")
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=1)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined

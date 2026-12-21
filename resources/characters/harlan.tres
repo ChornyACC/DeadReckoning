@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "harlan"
+display_name = "Sgt. Cassia Hale"
+role = "Squad Leader"
+personality_hint = "Gruff career NCO. Trust is earned through competence in a fight; closeness only after you've proven you won't get her killed."
+base_color = Color(0.55, 0.42, 0.28, 1)
+is_squad = true
+baseline_trust = 35.0
+baseline_fear = 10.0
+baseline_attraction = 5.0
+trust_for_intimacy = 65.0
+required_flags = PackedStringArray("shared_fire", "fought_beside")

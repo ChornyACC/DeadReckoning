@@ -1,0 +1,152 @@
+Blender 4.5.16 LTS (hash 3f6797307da5 built 2026-11-10 01:34:06)
+Read blend: "D:\Godot\Baldurs_Gate_3_Model_Update_3_Part_1\bg3_models_v3.blend"
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+DependeWARN (bke.anim_sys): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\anim_sys.cc:4299 BKE_animsys_eval_driver: invalid driver - pose.bones["selector_eye_l"].constraints["Goblin"].influence[0]
+WARN (bke.anim_sys): C:\Users\blender\git\blender-v450\blender.git\source\blender\blenkernel\intern\anim_sys.cc:4299 BKE_animsys_eval_driver: invalid driver - pose.bones["selector_eye_r"].constraints["Goblin"].influence[0]
+ncy cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+Dependency cycle detected:
+  OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) depends on
+  OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+  OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+Detected 29 dependency cycles
+PROBE DONE
+
+Blender quit

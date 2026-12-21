@@ -1,0 +1,20 @@
+{
+ "characters": [
+  {
+   "id": "reyes",
+   "display": "Medic Reyes",
+   "face": "FACE_Humans_C",
+   "hair_root": "HAIR_HUM_F_Braids_Short_E",
+   "outfit": "Clothing Female Leather",
+   "dims": [
+    1.336,
+    0.335,
+    1.822
+   ],
+   "files": [
+    "D:/Godot/WarLoop/assets/characters\\reyes_nude.glb",
+    "D:/Godot/WarLoop/assets/characters\\reyes.glb"
+   ]
+  }
+ ]
+}
