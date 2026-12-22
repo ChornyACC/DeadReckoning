@@ -208,3 +208,7 @@ Open a copy of the Blender source in Blender 4.x, relink textures, inspect topol
 ## 2026-12-21 (story)
 - Added GAME_DESIGN.md section 12A: Proposed story spine for the slice (the ambush was not an accident; a German officer outside the squad sold the route). Owner-chosen direction, not yet approved canon.
 - Added the placeholder farmstead (west of the road) with `RouteSatchel`: teaches `route_schedule`, unlocks a new medic line; debug-menu "Farm" teleport; smoke test covers the chain.
+
+## 2026-12-22
+- Owner-tested the farmstead on Godot 4.8 (WSL2 project, Windows exe): satchel, journal entry and medic line work.
+- Fixed the HUD notice panel clipping long or stacked messages (panel now grows upward).

@@ -28,7 +28,8 @@ func _ready() -> void:
 	_notice_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_notice_panel.offset_left = 60.0
 	_notice_panel.offset_right = -60.0
-	_notice_panel.offset_top = -120.0
+	_notice_panel.offset_top = -30.0
+	_notice_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_notice_panel.offset_bottom = -30.0
 	_notice = Label.new()
 	_notice.add_theme_font_size_override("font_size", 20)
