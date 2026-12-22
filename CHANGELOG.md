@@ -213,3 +213,4 @@ Open a copy of the Blender source in Blender 4.x, relink textures, inspect topol
 - Owner-tested the farmstead on Godot 4.8 (WSL2 project, Windows exe): satchel, journal entry and medic line work.
 - Fixed the HUD notice panel clipping long or stacked messages (panel now grows upward).
 - Medic dialogue is now data-driven: `scripts/data/dialogue_catalog.gd` holds ordered rules (knows/unknown/flag/no_flag, learns/sets); `MedicNpc.interact` just calls `DialogueCatalog.speak("lena")`. Behaviour unchanged; smoke test passes (21 checks) on Godot 4.8.
+- Patrol schedule is now data-driven: `scripts/data/schedule_catalog.gd` (start hour, route, speed, spot ranges, taught knowledge); `RoadPatrol` reads its entry by `schedule_id` and `main.gd` spawns one walker per catalog entry. Behaviour unchanged; smoke test passes (21 checks).

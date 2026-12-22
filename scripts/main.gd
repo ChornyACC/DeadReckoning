@@ -70,10 +70,12 @@ func _build_actors() -> void:
 	medic.name = "Medic"
 	medic.position = Vector3(8.0, 0.0, -8.0)
 	add_child(medic)
-	var patrol := RoadPatrol.new()
-	patrol.name = "RoadPatrol"
-	patrol.player = get_node("Player") as Player
-	add_child(patrol)
+	for schedule_id: String in ScheduleCatalog.ids():
+		var patrol := RoadPatrol.new()
+		patrol.schedule_id = schedule_id
+		patrol.name = String(ScheduleCatalog.get_entry(schedule_id)["node_name"])
+		patrol.player = get_node("Player") as Player
+		add_child(patrol)
 
 func _box_mesh(size: Vector3, color: Color) -> MeshInstance3D:
 	var mesh := MeshInstance3D.new()

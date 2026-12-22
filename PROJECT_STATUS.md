@@ -16,6 +16,7 @@ Engine: Godot 4.7 (`project.godot` feature `4.7`). Run `scenes/main.tscn` (F5).
 |---|---|---|
 | Autoloads | `scripts/autoload/` | `Events`, `MetaProfile`, `TimeManager`, `GameState`, `LoopManager`, plus `SmokeTest` |
 | Knowledge IDs | `scripts/data/knowledge_catalog.gd` | `MetaProfile.learn()` rejects IDs not listed here |
+| Schedules | `scripts/data/schedule_catalog.gd` | Clock-driven walkers (start hour, route, speed, ranges, taught knowledge); one `RoadPatrol` spawned per entry |
 | Dialogue | `scripts/data/dialogue_catalog.gd` | Ordered per-speaker rules (first match wins); new class needs one `--import` run before headless tests |
 | Player | `scripts/player/player.gd` | WASD, sprint, crouch, jump, mouse look, interact ray (E) |
 | Test area | `scripts/main.gd`, `scenes/main.tscn` | Code-built road, wrecked truck, forest edge |
@@ -45,7 +46,7 @@ Combat, enemies, squad, relationships, dialogue system, objectives, save-slot ma
 ## Next steps
 
 1. Play the ambush slice; decide what the opening really is (story beat is still open for brainstorming).
-2. Data-driven schedules (dialogue is done), then a real location, then the protagonist, then combat/stealth.
+2. Data-driven schedules and dialogue are done; next, a real location, then the protagonist, then combat/stealth.
 3. Owner: test on the high-end PC when ready.
 
 ## Backlog
