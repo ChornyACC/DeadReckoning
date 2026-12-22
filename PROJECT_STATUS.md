@@ -1,6 +1,6 @@
 # DEAD RECKONING — PROJECT STATUS
 
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-22
 **Phase:** Knowledge-first vertical slice, now the ambush opening with the medic.
 
 ## Verification boundary
@@ -16,6 +16,7 @@ Engine: Godot 4.7 (`project.godot` feature `4.7`). Run `scenes/main.tscn` (F5).
 |---|---|---|
 | Autoloads | `scripts/autoload/` | `Events`, `MetaProfile`, `TimeManager`, `GameState`, `LoopManager`, plus `SmokeTest` |
 | Knowledge IDs | `scripts/data/knowledge_catalog.gd` | `MetaProfile.learn()` rejects IDs not listed here |
+| Dialogue | `scripts/data/dialogue_catalog.gd` | Ordered per-speaker rules (first match wins); new class needs one `--import` run before headless tests |
 | Player | `scripts/player/player.gd` | WASD, sprint, crouch, jump, mouse look, interact ray (E) |
 | Test area | `scripts/main.gd`, `scenes/main.tscn` | Code-built road, wrecked truck, forest edge |
 | World actors | `scripts/world/` | `Interactable` base, `MedicNpc` (GLB, placeholder dialogue), `RoadPatrol` (clock-driven, kills on sight), `CharacterVisual` (GLB loader) |
@@ -44,7 +45,7 @@ Combat, enemies, squad, relationships, dialogue system, objectives, save-slot ma
 ## Next steps
 
 1. Play the ambush slice; decide what the opening really is (story beat is still open for brainstorming).
-2. Data-driven schedules and dialogue, then a real location, then the protagonist, then combat/stealth.
+2. Data-driven schedules (dialogue is done), then a real location, then the protagonist, then combat/stealth.
 3. Owner: test on the high-end PC when ready.
 
 ## Backlog

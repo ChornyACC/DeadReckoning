@@ -52,16 +52,4 @@ func get_prompt() -> String:
 
 func interact(_player: Node) -> void:
 	GameState.set_flag("lena_following")
-	var first_contact: bool = MetaProfile.learn("lena_hoffmann")
-	if first_contact:
-		Events.notify.emit("Lena: \"Hoffmann. Medic. The truck is finished - we need to be off this road before something comes along it. I'll stay with you.\"")
-	elif MetaProfile.knows("route_schedule") and not GameState.has_flag("lena_heard_schedule"):
-		GameState.set_flag("lena_heard_schedule")
-		Events.notify.emit("Lena: \"A schedule with our convoy on it, circled in advance? Then they did not stumble onto us. Someone told them. Say nothing to the others yet.\"")
-	elif MetaProfile.knows("road_patrol_0630") and not GameState.has_flag("lena_listened"):
-		GameState.set_flag("lena_listened")
-		Events.notify.emit("Lena: \"A patrol at half past six? ... How could you know that? Fine. We'll keep to the trees, well clear of the road.\"")
-	elif GameState.has_flag("lena_listened"):
-		Events.notify.emit("Lena: \"Keep away from the road. I'll follow you.\"")
-	else:
-		Events.notify.emit("Lena: \"Stay close. Keep your head down.\"")
+	Events.notify.emit(DialogueCatalog.speak("lena"))
