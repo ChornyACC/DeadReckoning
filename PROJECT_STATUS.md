@@ -20,7 +20,7 @@ Engine: Godot 4.7 (`project.godot` feature `4.7`). Run `scenes/main.tscn` (F5).
 | Dialogue | `scripts/data/dialogue_catalog.gd` | Ordered per-speaker rules (first match wins); new class needs one `--import` run before headless tests |
 | Player | `scripts/player/player.gd` | WASD, sprint, crouch, jump, mouse look, interact ray (E) |
 | Test area | `scripts/main.gd`, `scenes/main.tscn` | Code-built road, wrecked truck, forest edge |
-| World actors | `scripts/world/` | `Interactable` base, `MedicNpc` (GLB, placeholder dialogue), `RoadPatrol` (clock-driven, kills on sight), `CharacterVisual` (GLB loader) |
+| World actors | `scripts/world/` | `SpeakerNpc` (generic catalog-driven NPC), `Interactable` base, `MedicNpc` (GLB, placeholder dialogue), `RoadPatrol` (clock-driven, kills on sight), `CharacterVisual` (GLB loader) |
 | HUD | `scripts/ui/hud.gd` | Loop number, clock, prompt, notices, journal (J), generic code keypad (unused for now) |
 | Smoke test | `scripts/dev/smoke_test.gd` | Headless only; uses `user://smoke_profile.json`, not the real profile |
 | Medic review | `scenes/dev/medic_animation_viewer.tscn` | Standalone; unrelated to gameplay |
@@ -32,6 +32,7 @@ Engine: Godot 4.7 (`project.godot` feature `4.7`). Run `scenes/main.tscn` (F5).
 3. A patrol walks the road at about 06:30, the same every loop. Being seen close up kills the player (loop resets); seeing it from afar teaches `road_patrol_0630`.
 4. With that knowledge the medic's dialogue changes (she does not remember loops; only the player's knowledge differs).
 5. Farmstead west of the road (cross the road to reach it). Searching the courier's satchel teaches `route_schedule` (evidence that the ambush was planned) and changes the medic's dialogue. Story spine: `GAME_DESIGN.md` 12A (Proposed).
+6. Checkpoint at the south end of the road (debug teleport "Checkpoint"). The soldier refuses passage; the first talk teaches `checkpoint_brother`, which makes her listen on the next talk. Placeholder; not owner-tested yet.
 
 All content is PLACEHOLDER, not story canon. "Lena Hoffmann" is only the Proposed working name from `CHARACTER_BIBLE.md`.
 

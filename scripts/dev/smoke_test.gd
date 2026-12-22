@@ -55,6 +55,13 @@ func _run() -> void:
 	var medic := scene.get_node("Medic") as MedicNpc
 	medic.interact(null)
 	_check("medic reacts to the schedule", GameState.has_flag("lena_heard_schedule"))
+	var soldier := scene.get_node("CheckpointSoldier") as SpeakerNpc
+	_check("soldier starts unknown", not MetaProfile.knows("checkpoint_brother"))
+	soldier.interact(null)
+	_check("soldier teaches her brother", MetaProfile.knows("checkpoint_soldier") and MetaProfile.knows("checkpoint_brother"))
+	_check("soldier not softened yet", not GameState.has_flag("soldier_softened"))
+	soldier.interact(null)
+	_check("brother knowledge softens the soldier", GameState.has_flag("soldier_softened"))
 	player.global_position = Vector3(1.0, 0.5, patrol.global_position.z)
 	patrol._process(0.016)
 	await get_tree().create_timer(1.5).timeout

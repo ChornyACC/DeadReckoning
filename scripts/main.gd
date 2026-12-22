@@ -64,8 +64,20 @@ func _build_farmstead() -> void:
 	_add_body_shape(satchel, _box_mesh(Vector3(0.5, 0.3, 0.3), Color(0.4, 0.28, 0.15)), BoxShape3D.new(), Vector3.ZERO, Vector3(0.6, 0.4, 0.4))
 	add_child(satchel)
 
+func _build_checkpoint() -> void:
+	_add_box("CheckpointBarrier", Vector3(-1.5, 0.6, 40.0), Vector3(3.0, 0.15, 0.15), Color(0.7, 0.7, 0.7))
+	_add_box("CheckpointHut", Vector3(7.0, 1.5, 42.0), Vector3(3.0, 3.0, 3.0), Color(0.4, 0.35, 0.3))
+	var soldier := SpeakerNpc.new()
+	soldier.name = "CheckpointSoldier"
+	soldier.speaker_id = "checkpoint_soldier"
+	soldier.prompt = "[E] Talk to the soldier"
+	soldier.body_color = Color(0.35, 0.4, 0.25)
+	soldier.position = Vector3(2.0, 0.0, 40.0)
+	add_child(soldier)
+
 func _build_actors() -> void:
 	_build_farmstead()
+	_build_checkpoint()
 	var medic := MedicNpc.new()
 	medic.name = "Medic"
 	medic.position = Vector3(8.0, 0.0, -8.0)

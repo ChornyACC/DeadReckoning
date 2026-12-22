@@ -36,6 +36,26 @@ const SPEAKERS := {
 			"line": "Lena: \"Stay close. Keep your head down.\"",
 		},
 	],
+	"checkpoint_soldier": [
+		{
+			"unknown": ["checkpoint_soldier"],
+			"learns": ["checkpoint_soldier", "checkpoint_brother"],
+			"line": "Soldier: \"Halt. The road is closed - turn around.\" She folds a letter away. \"My brother's post up north has been silent for three days. Do not test me.\"",
+		},
+		{
+			"knows": ["checkpoint_brother"],
+			"no_flag": ["soldier_softened"],
+			"sets": ["soldier_softened"],
+			"line": "Soldier: \"My brother? At the northern post? ... Who told you that? Fine. Say what you want - but the barrier stays down.\"",
+		},
+		{
+			"flag": ["soldier_softened"],
+			"line": "Soldier: \"I am listening. Be quick. I am still not opening the barrier.\"",
+		},
+		{
+			"line": "Soldier: \"Road closed. Go back.\"",
+		},
+	],
 }
 
 static func _matches(rule: Dictionary) -> bool:

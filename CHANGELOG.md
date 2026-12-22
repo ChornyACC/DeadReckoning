@@ -217,3 +217,4 @@ Open a copy of the Blender source in Blender 4.x, relink textures, inspect topol
 
 ## 2026-12-22 (story idea)
 - Recorded the owner's proposed later twist in GAME_DESIGN.md section 12B: two other people are also looping (one neutral and romanceable, one with opposing interests). Proposed only; not approved canon and not for the slice.
+- Added the placeholder checkpoint (south end of the road, z=40): barrier, hut and an unnamed Soviet soldier (`SpeakerNpc`, generic capsule NPC driven by `DialogueCatalog`). First talk teaches `checkpoint_soldier` and `checkpoint_brother`; knowing the brother changes her next line (she listens but still refuses passage). Debug-menu "Checkpoint" teleport. Smoke test passes (25 checks). Not yet owner-tested. Follows GAME_DESIGN.md section 7 (example scenario).

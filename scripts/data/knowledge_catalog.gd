@@ -16,6 +16,14 @@ const ENTRIES := {
 		"title": "The route schedule",
 		"text": "A dead courier at the farmstead carried our convoy's route and hour. The ambush was planned.",
 	},
+	"checkpoint_soldier": {
+		"title": "The checkpoint soldier",
+		"text": "A Soviet soldier holds a checkpoint at the south end of the road. She distrusts us and refuses passage.",
+	},
+	"checkpoint_brother": {
+		"title": "Her brother up north",
+		"text": "The checkpoint soldier's brother serves at a northern communications post, and she is worried about him.",
+	},
 }
 
 static func has_entry(id: String) -> bool:
