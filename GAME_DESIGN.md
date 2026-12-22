@@ -357,6 +357,24 @@ places and lines are placeholders until approved.
     brother -> a different checkpoint conversation; passage location and facility
     password -> a second route past the checkpoint.
 
+### 12B. Proposed later twist: two other loopers (not approved canon, not for the slice)
+
+Status: **Proposed** by the owner on 2026-12-22, recorded so it is not forgotten.
+Nothing here is decided or scheduled; do not implement it yet.
+
+-   **Beat:** after a while the player realises something is off with the loops, then
+    learns that two other people are looping with him.
+-   **Looper A:** a girl who is neutral toward the player and romanceable.
+-   **Looper B:** someone whose interests oppose the player's.
+-   **Open questions:** who they are (existing squad/Soviet/civilian characters or new
+    ones); how the player first notices; whether they keep knowledge the way the player
+    does; whether the 12A loop hint is related; how it fits the 12A culprit.
+-   **Canon impact:** this changes the confirmed rule that only the protagonist
+    normally remembers previous loops (Section 3 and the 2026-12-18 changelog). Treat
+    that rule as unchanged until the owner approves this twist.
+-   **Design note for later:** looper memory would need its own persistent data,
+    separate from NPC state that resets every loop.
+
 ## 13. Production phases
 
 1.  **Audit and architecture:** inspect existing project, separate
