@@ -6,9 +6,15 @@ const SCHEMA_VERSION := 1
 var save_path: String = "user://meta_profile.json"
 var loop_index: int = 1
 var _knowledge: Dictionary = {}
+## Not saved: IDs learned since the current loop began. Lets dialogue tell "knew it from an earlier loop" apart.
+var _learned_this_loop: Dictionary = {}
 
 func _ready() -> void:
 	load_profile()
+	Events.loop_ending.connect(func(_reason: String) -> void: _learned_this_loop.clear())
+
+func knew_before_loop(id: String) -> bool:
+	return _knowledge.has(id) and not _learned_this_loop.has(id)
 
 func knows(id: String) -> bool:
 	return _knowledge.has(id)
@@ -24,12 +30,14 @@ func learn(id: String) -> bool:
 	if _knowledge.has(id):
 		return false
 	_knowledge[id] = true
+	_learned_this_loop[id] = true
 	save()
 	Events.knowledge_learned.emit(id)
 	return true
 
 func reset_data() -> void:
 	_knowledge.clear()
+	_learned_this_loop.clear()
 	loop_index = 1
 
 ## Dev tool: erase all persistent knowledge. loop_index is 0 so the following reset lands on loop 1.

@@ -22,7 +22,7 @@ const ENTRIES := {
 	},
 	"checkpoint_brother": {
 		"title": "Her brother up north",
-		"text": "The checkpoint soldier's brother serves at a northern communications post, and she is worried about him.",
+		"text": "A letter at the checkpoint shows the soldier's brother serves at a northern communications post and has gone silent.",
 	},
 }
 

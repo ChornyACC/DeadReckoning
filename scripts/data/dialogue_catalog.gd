@@ -4,6 +4,7 @@ extends RefCounted
 ## Each speaker has an ordered rule list; the first rule whose conditions all hold is played.
 ## Rule keys (all optional except "line"):
 ##   knows / unknown: knowledge IDs required known / not yet known (persistent profile)
+##   known_before_loop: knowledge IDs that must have been learned in an earlier loop
 ##   flag / no_flag:  loop flags required set / not set (current loop only)
 ##   learns:          knowledge IDs taught when the rule plays
 ##   sets:            loop flags set when the rule plays
@@ -39,11 +40,11 @@ const SPEAKERS := {
 	"checkpoint_soldier": [
 		{
 			"unknown": ["checkpoint_soldier"],
-			"learns": ["checkpoint_soldier", "checkpoint_brother"],
-			"line": "Soldier: \"Halt. The road is closed - turn around.\" She folds a letter away. \"My brother's post up north has been silent for three days. Do not test me.\"",
+			"learns": ["checkpoint_soldier"],
+			"line": "Soldier: \"Halt. The road is closed - turn around. Do not test me.\"",
 		},
 		{
-			"knows": ["checkpoint_brother"],
+			"known_before_loop": ["checkpoint_brother"],
 			"no_flag": ["soldier_softened"],
 			"sets": ["soldier_softened"],
 			"line": "Soldier: \"My brother? At the northern post? ... Who told you that? Fine. Say what you want - but the barrier stays down.\"",
@@ -61,6 +62,9 @@ const SPEAKERS := {
 static func _matches(rule: Dictionary) -> bool:
 	for id in rule.get("knows", []):
 		if not MetaProfile.knows(id):
+			return false
+	for id in rule.get("known_before_loop", []):
+		if not MetaProfile.knew_before_loop(id):
 			return false
 	for id in rule.get("unknown", []):
 		if MetaProfile.knows(id):

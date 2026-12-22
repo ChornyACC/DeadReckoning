@@ -67,6 +67,15 @@ func _build_farmstead() -> void:
 func _build_checkpoint() -> void:
 	_add_box("CheckpointBarrier", Vector3(-1.5, 0.6, 40.0), Vector3(3.0, 0.15, 0.15), Color(0.7, 0.7, 0.7))
 	_add_box("CheckpointHut", Vector3(7.0, 1.5, 42.0), Vector3(3.0, 3.0, 3.0), Color(0.4, 0.35, 0.3))
+	var letter := ClueItem.new()
+	letter.name = "CheckpointLetter"
+	letter.prompt = "[E] Read the letter"
+	letter.knowledge_id = "checkpoint_brother"
+	letter.first_text = "A letter on the hut's crate, from a brother at the northern communications post: the line there has been dead for three days and he fears the worst."
+	letter.repeat_text = "The letter from her brother at the northern post."
+	letter.position = Vector3(5.0, 0.25, 40.2)
+	_add_body_shape(letter, _box_mesh(Vector3(0.4, 0.5, 0.4), Color(0.6, 0.5, 0.35)), BoxShape3D.new(), Vector3.ZERO, Vector3(0.5, 0.5, 0.5))
+	add_child(letter)
 	var soldier := SpeakerNpc.new()
 	soldier.name = "CheckpointSoldier"
 	soldier.speaker_id = "checkpoint_soldier"
