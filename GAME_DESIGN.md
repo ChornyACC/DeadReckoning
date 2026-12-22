@@ -370,7 +370,7 @@ Nothing here is decided or scheduled; do not implement it yet.
     ones); how the player first notices; whether they keep knowledge the way the player
     does; whether the 12A loop hint is related; how it fits the 12A culprit.
 -   **Canon impact:** this changes the confirmed rule that only the protagonist
-    normally remembers previous loops (Section 3 and the 2026-12-18 changelog). Treat
+    normally remembers previous loops (Section 6 and the 2026-12-18 changelog). Treat
     that rule as unchanged until the owner approves this twist.
 -   **Design note for later:** looper memory would need its own persistent data,
     separate from NPC state that resets every loop.
