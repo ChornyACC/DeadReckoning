@@ -70,6 +70,17 @@ func _run() -> void:
 	_check("first hatch use teaches the passage without moving", MetaProfile.knows("forest_passage") and player.global_position.z < 45.0)
 	hatch.interact(player)
 	_check("known passage carries the player past the checkpoint", player.global_position.z > 45.0)
+	var door := scene.get_node("FacilityDoor") as FacilityDoor
+	var note := scene.get_node("HutNote") as ClueItem
+	note.interact(null)
+	_check("hut note gives the real door code", MetaProfile.knows("facility_password") and KnowledgeCatalog.text_of("facility_password").contains(FacilityDoor.CODE))
+	door.try_code("0000")
+	_check("wrong code keeps the door shut", door.visible and door.collision_layer != 0)
+	door.try_code(FacilityDoor.CODE)
+	_check("right code opens the door", not door.visible and door.collision_layer == 0)
+	(scene.get_node("OfficerOrders") as ClueItem).interact(null)
+	medic.interact(null)
+	_check("orders teach officer involvement and Lena reacts", MetaProfile.knows("officer_involvement") and GameState.has_flag("lena_heard_officer"))
 	player.global_position = Vector3(1.0, 0.5, patrol.global_position.z)
 	patrol._process(0.016)
 	await get_tree().create_timer(1.5).timeout

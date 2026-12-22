@@ -76,6 +76,15 @@ func _build_checkpoint() -> void:
 	letter.position = Vector3(5.0, 0.25, 40.2)
 	_add_body_shape(letter, _box_mesh(Vector3(0.4, 0.5, 0.4), Color(0.6, 0.5, 0.35)), BoxShape3D.new(), Vector3.ZERO, Vector3(0.5, 0.5, 0.5))
 	add_child(letter)
+	var note := ClueItem.new()
+	note.name = "HutNote"
+	note.prompt = "[E] Read the note"
+	note.knowledge_id = "facility_password"
+	note.first_text = "A note pinned in the hut window: \"Facility door code this week: %s.\"" % FacilityDoor.CODE
+	note.repeat_text = "The note with the facility door code: %s." % FacilityDoor.CODE
+	note.position = Vector3(5.0, 0.25, 43.6)
+	_add_body_shape(note, _box_mesh(Vector3(0.4, 0.5, 0.4), Color(0.7, 0.65, 0.5)), BoxShape3D.new(), Vector3.ZERO, Vector3(0.5, 0.5, 0.5))
+	add_child(note)
 	var soldier := SpeakerNpc.new()
 	soldier.name = "CheckpointSoldier"
 	soldier.speaker_id = "checkpoint_soldier"
@@ -92,10 +101,34 @@ func _build_passage() -> void:
 	_add_body_shape(hatch, _box_mesh(Vector3(1.4, 0.2, 1.4), Color(0.2, 0.22, 0.15)), BoxShape3D.new(), Vector3.ZERO, Vector3(1.4, 0.2, 1.4))
 	add_child(hatch)
 
+func _build_facility() -> void:
+	var wall := Color(0.38, 0.4, 0.38)
+	_add_box("FacBack", Vector3(18.0, 1.5, 68.0), Vector3(10, 3, 0.3), wall)
+	_add_box("FacLeft", Vector3(13.0, 1.5, 64.0), Vector3(0.3, 3, 8), wall)
+	_add_box("FacRight", Vector3(23.0, 1.5, 64.0), Vector3(0.3, 3, 8), wall)
+	_add_box("FacFrontL", Vector3(14.75, 1.5, 60.0), Vector3(3.5, 3, 0.3), wall)
+	_add_box("FacFrontR", Vector3(21.25, 1.5, 60.0), Vector3(3.5, 3, 0.3), wall)
+	_add_box("FacRoof", Vector3(18.0, 3.1, 64.0), Vector3(10.6, 0.2, 8.6), Color(0.28, 0.3, 0.28))
+	var door := FacilityDoor.new()
+	door.name = "FacilityDoor"
+	door.position = Vector3(18.0, 1.5, 60.0)
+	_add_body_shape(door, _box_mesh(Vector3(3.0, 3.0, 0.2), Color(0.25, 0.25, 0.3)), BoxShape3D.new(), Vector3.ZERO, Vector3(3.0, 3.0, 0.2))
+	add_child(door)
+	var orders := ClueItem.new()
+	orders.name = "OfficerOrders"
+	orders.prompt = "[E] Read the orders"
+	orders.knowledge_id = "officer_involvement"
+	orders.first_text = "Orders on the desk, countersigned by a German officer who is not in our squad: the convoy, the road, the hour - handed over in advance."
+	orders.repeat_text = "The officer's signed orders."
+	orders.position = Vector3(18.0, 0.4, 66.5)
+	_add_body_shape(orders, _box_mesh(Vector3(1.2, 0.8, 0.8), Color(0.45, 0.32, 0.2)), BoxShape3D.new(), Vector3.ZERO, Vector3(1.2, 0.8, 0.8))
+	add_child(orders)
+
 func _build_actors() -> void:
 	_build_farmstead()
 	_build_checkpoint()
 	_build_passage()
+	_build_facility()
 	var medic := MedicNpc.new()
 	medic.name = "Medic"
 	medic.position = Vector3(8.0, 0.0, -8.0)

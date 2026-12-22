@@ -18,6 +18,12 @@ const SPEAKERS := {
 			"line": "Lena: \"Hoffmann. Medic. The truck is finished - we need to be off this road before something comes along it. I'll stay with you.\"",
 		},
 		{
+			"knows": ["officer_involvement"],
+			"no_flag": ["lena_heard_officer"],
+			"sets": ["lena_heard_officer"],
+			"line": "Lena: \"Signed orders. One of our own officers, outside the squad. I'll believe it when I see his face - but I'm not going back to him.\"",
+		},
+		{
 			"knows": ["route_schedule"],
 			"no_flag": ["lena_heard_schedule"],
 			"sets": ["lena_heard_schedule"],

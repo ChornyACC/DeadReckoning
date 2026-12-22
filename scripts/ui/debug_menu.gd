@@ -9,6 +9,7 @@ const TELEPORTS := {
 	"Farm": Vector3(-36.0, 0.5, -36.0),
 	"Checkpoint": Vector3(2.0, 0.5, 33.0),
 	"Passage": Vector3(20.0, 0.5, 28.0),
+	"Facility": Vector3(18.0, 0.5, 56.0),
 }
 const HOURS := [5.0, 6.0, 6.4, 6.5, 12.0, 23.9]
 const SPEEDS := [1.0, 5.0, 20.0]

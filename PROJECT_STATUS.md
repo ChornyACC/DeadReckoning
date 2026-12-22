@@ -33,7 +33,8 @@ Engine: Godot 4.7 (`project.godot` feature `4.7`). Run `scenes/main.tscn` (F5).
 4. With that knowledge the medic's dialogue changes (she does not remember loops; only the player's knowledge differs).
 5. Farmstead west of the road (cross the road to reach it). Searching the courier's satchel teaches `route_schedule` (evidence that the ambush was planned) and changes the medic's dialogue. Story spine: `GAME_DESIGN.md` 12A (Proposed).
 6. Checkpoint at the south end of the road (debug teleport "Checkpoint"). The soldier refuses passage. A letter by the hut teaches `checkpoint_brother`; if learned in an earlier loop, she listens on the next talk. Placeholder; owner-tested.
-7. Secret passage: a hatch in the east forest (debug teleport "Passage"). First use teaches `forest_passage`; after that it leads past the checkpoint to an empty area (facility not built yet). Not owner-tested.
+7. Secret passage: a hatch in the east forest (debug teleport "Passage"). First use teaches `forest_passage`; after that it leads past the checkpoint to an empty area (facility not built yet). Owner-tested.
+8. Facility bunker past the checkpoint (debug teleport "Facility"): the door needs the code from a note on the checkpoint hut; inside, orders prove the officer's involvement (`officer_involvement`) and Lena reacts. Not owner-tested.
 
 All content is PLACEHOLDER, not story canon. "Lena Hoffmann" is only the Proposed working name from `CHARACTER_BIBLE.md`.
 
@@ -48,7 +49,7 @@ Combat, enemies, squad, relationships, dialogue system, objectives, save-slot ma
 ## Next steps
 
 1. Play the ambush slice; decide what the opening really is (story beat is still open for brainstorming).
-2. Data-driven schedules and dialogue are done; next, a real location, then the protagonist, then combat/stealth.
+2. The 12A knowledge chain is complete as placeholders; next, a real location, then the protagonist, then combat/stealth.
 3. Owner: test on the high-end PC when ready.
 
 ## Backlog

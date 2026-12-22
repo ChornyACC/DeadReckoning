@@ -20,6 +20,14 @@ const ENTRIES := {
 		"title": "The forest passage",
 		"text": "An old cellar hatch in the east forest leads through a tunnel to the far side of the checkpoint.",
 	},
+	"facility_password": {
+		"title": "The facility door code",
+		"text": "A note in the checkpoint hut gives the facility door code: 4417.",
+	},
+	"officer_involvement": {
+		"title": "The officer's orders",
+		"text": "In the facility, orders signed by a German officer outside our squad show he sold the convoy's route.",
+	},
 	"checkpoint_soldier": {
 		"title": "The checkpoint soldier",
 		"text": "A Soviet soldier holds a checkpoint at the south end of the road. She distrusts us and refuses passage.",
