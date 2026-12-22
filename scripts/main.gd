@@ -84,9 +84,18 @@ func _build_checkpoint() -> void:
 	soldier.position = Vector3(2.0, 0.0, 40.0)
 	add_child(soldier)
 
+func _build_passage() -> void:
+	var hatch := PassageHatch.new()
+	hatch.name = "PassageHatch"
+	hatch.position = Vector3(24.0, 0.1, 30.0)
+	hatch.exit_position = Vector3(18.0, 0.5, 54.0)
+	_add_body_shape(hatch, _box_mesh(Vector3(1.4, 0.2, 1.4), Color(0.2, 0.22, 0.15)), BoxShape3D.new(), Vector3.ZERO, Vector3(1.4, 0.2, 1.4))
+	add_child(hatch)
+
 func _build_actors() -> void:
 	_build_farmstead()
 	_build_checkpoint()
+	_build_passage()
 	var medic := MedicNpc.new()
 	medic.name = "Medic"
 	medic.position = Vector3(8.0, 0.0, -8.0)

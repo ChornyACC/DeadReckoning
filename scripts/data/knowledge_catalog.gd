@@ -16,6 +16,10 @@ const ENTRIES := {
 		"title": "The route schedule",
 		"text": "A dead courier at the farmstead carried our convoy's route and hour. The ambush was planned.",
 	},
+	"forest_passage": {
+		"title": "The forest passage",
+		"text": "An old cellar hatch in the east forest leads through a tunnel to the far side of the checkpoint.",
+	},
 	"checkpoint_soldier": {
 		"title": "The checkpoint soldier",
 		"text": "A Soviet soldier holds a checkpoint at the south end of the road. She distrusts us and refuses passage.",

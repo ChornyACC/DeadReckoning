@@ -32,7 +32,8 @@ Engine: Godot 4.7 (`project.godot` feature `4.7`). Run `scenes/main.tscn` (F5).
 3. A patrol walks the road at about 06:30, the same every loop. Being seen close up kills the player (loop resets); seeing it from afar teaches `road_patrol_0630`.
 4. With that knowledge the medic's dialogue changes (she does not remember loops; only the player's knowledge differs).
 5. Farmstead west of the road (cross the road to reach it). Searching the courier's satchel teaches `route_schedule` (evidence that the ambush was planned) and changes the medic's dialogue. Story spine: `GAME_DESIGN.md` 12A (Proposed).
-6. Checkpoint at the south end of the road (debug teleport "Checkpoint"). The soldier refuses passage. A letter by the hut teaches `checkpoint_brother`; if learned in an earlier loop, she listens on the next talk. Placeholder; not owner-tested yet.
+6. Checkpoint at the south end of the road (debug teleport "Checkpoint"). The soldier refuses passage. A letter by the hut teaches `checkpoint_brother`; if learned in an earlier loop, she listens on the next talk. Placeholder; owner-tested.
+7. Secret passage: a hatch in the east forest (debug teleport "Passage"). First use teaches `forest_passage`; after that it leads past the checkpoint to an empty area (facility not built yet). Not owner-tested.
 
 All content is PLACEHOLDER, not story canon. "Lena Hoffmann" is only the Proposed working name from `CHARACTER_BIBLE.md`.
 

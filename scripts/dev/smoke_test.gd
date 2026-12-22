@@ -65,6 +65,11 @@ func _run() -> void:
 	Events.loop_ending.emit("test")
 	soldier.interact(null)
 	_check("earlier-loop brother knowledge softens her", GameState.has_flag("soldier_softened"))
+	var hatch := scene.get_node("PassageHatch") as PassageHatch
+	hatch.interact(player)
+	_check("first hatch use teaches the passage without moving", MetaProfile.knows("forest_passage") and player.global_position.z < 45.0)
+	hatch.interact(player)
+	_check("known passage carries the player past the checkpoint", player.global_position.z > 45.0)
 	player.global_position = Vector3(1.0, 0.5, patrol.global_position.z)
 	patrol._process(0.016)
 	await get_tree().create_timer(1.5).timeout
